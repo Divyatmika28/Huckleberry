@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Will You Be My Valentine? 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f8b500 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animated floating hearts background */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Sparkle animation */
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Main content */
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+            margin-bottom: 3rem;
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 4rem;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 100px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        button {
+            padding: 18px 40px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            min-width: 140px;
+            text-align: center;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        #yesBtn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            z-index: 20;
+        }
+        
+        #yesBtn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 65, 108, 0.4);
+        }
+        
+        #noBtn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform;
+        }
+        
+        #noBtn.absolute {
+            position: fixed;
+        }
+        
+        #noBtn:hover {
+            transform: scale(1.05);
+        }
+        
+        #noBtn.moving {
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        /* Celebration elements */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .heart-explosion {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff416c;
+            animation: heartBurst 2s ease-out forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes heartBurst {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.5) rotate(360deg) translateY(-200px);
+            }
+        }
+        
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: fireworkBurst 1.5s ease-out forwards;
+        }
+        
+        @keyframes fireworkBurst {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            animation: confettiFall 3s linear forwards;
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: #333;
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            font-size: 2rem;
+            font-weight: 600;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            opacity: 0;
+        }
+        
+        @keyframes successPop {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.3);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                gap: 2.5rem;
+                height: 140px;
+                max-width: 400px;
+            }
+            
+            button {
+                padding: 15px 35px;
+                font-size: 1.2rem;
+                min-width: 120px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .button-container {
+                gap: 2rem;
+            }
+            
+            button {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+                min-width: 110px;
+            }
+        }
+        
+        /* No button specific animations */
+        .dodge {
+            animation: dodge 0.4s ease-out forwards;
+        }
+        
+        @keyframes dodge {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Improved button hover states */
+        #yesBtn:active {
+            transform: scale(0.98) translateY(-3px);
+        }
+        
+        #noBtn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <!-- Sparkles -->
+    <div class="sparkles" id="sparkles"></div>
+    
+    <div class="container">
+        <h1>💕 Will you be my Valentine? 💕</h1>
+        <div class="button-container">
+            <button id="yesBtn">Yes! 💖</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+    </div>
+    
+    <!-- Celebration container -->
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const celebration = document.getElementById('celebration');
+        
+        // Initialize floating hearts background
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, 6000);
+            }, 800);
+        }
+        
+        // Initialize sparkles
+        function createSparkles() {
+            const container = document.getElementById('sparkles');
+            
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    if (sparkle.parentNode) {
+                        sparkle.parentNode.removeChild(sparkle);
+                    }
+                }, 3000);
+            }, 500);
+        }
+        
+        // No button evasion logic with smooth movement
+        let noBtnPosition = { x: 0, y: 0 };
+        let isMoving = false;
+        let moveTimeout = null;
+        let isAbsolute = false;
+        
+        function initNoButton() {
+            // Initially let the button be positioned by flexbox
+            noBtn.classList.remove('absolute');
+            noBtn.style.position = '';
+            noBtn.style.left = '';
+            noBtn.style.top = '';
+            isAbsolute = false;
+        }
+        
+        function makeNoButtonAbsolute() {
+            if (!isAbsolute) {
+                const rect = noBtn.getBoundingClientRect();
+                noBtnPosition.x = rect.left;
+                noBtnPosition.y = rect.top;
+                
+                noBtn.classList.add('absolute');
+                updateNoButtonPosition();
+                isAbsolute = true;
+            }
+        }
+        
+        function updateNoButtonPosition() {
+            if (isAbsolute) {
+                noBtn.style.left = noBtnPosition.x + 'px';
+                noBtn.style.top = noBtnPosition.y + 'px';
+                noBtn.style.zIndex = '15';
+            }
+        }
+        
+        function smoothMoveNoButton(mouseX, mouseY) {
+            const btnRect = noBtn.getBoundingClientRect();
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+            
+            const distance = Math.sqrt(Math.pow(mouseX - btnCenterX, 2) + Math.pow(mouseY - btnCenterY, 2));
+            
+            if (distance < 100) {
+                // Switch to absolute positioning when mouse gets close
+                makeNoButtonAbsolute();
+                
+                if (isMoving) return; // Prevent multiple simultaneous movements
+                
+                isMoving = true;
+                noBtn.classList.add('moving');
+                
+                // Calculate escape direction with some randomness for natural movement
+                const baseAngle = Math.atan2(btnCenterY - mouseY, btnCenterX - mouseX);
+                const randomOffset = (Math.random() - 0.5) * 0.8; // Add slight randomness
+                const angle = baseAngle + randomOffset;
+                
+                // Variable escape distance based on how close the cursor is
+                const maxEscape = 180;
+                const minEscape = 120;
+                const escapeDistance = minEscape + (maxEscape - minEscape) * (1 - distance / 100);
+                
+                let newX = btnCenterX + Math.cos(angle) * escapeDistance;
+                let newY = btnCenterY + Math.sin(angle) * escapeDistance;
+                
+                // Better boundary checking with padding
+                const padding = 60;
+                const buttonWidth = btnRect.width;
+                const buttonHeight = btnRect.height;
+                
+                newX = Math.max(padding, Math.min(window.innerWidth - buttonWidth - padding, newX - buttonWidth / 2));
+                newY = Math.max(padding, Math.min(window.innerHeight - buttonHeight - padding, newY - buttonHeight / 2));
+                
+                // If the new position would be too close to the original position, add more distance
+                const originalContainer = document.querySelector('.button-container');
+                const origRect = originalContainer.getBoundingClientRect();
+                const distanceFromOriginal = Math.sqrt(
+                    Math.pow(newX - (origRect.left + origRect.width / 2), 2) + 
+                    Math.pow(newY - (origRect.top + origRect.height / 2), 2)
+                );
+                
+                if (distanceFromOriginal < 120) {
+                    // Move further away from the original position
+                    const awayAngle = Math.atan2(newY - origRect.top, newX - origRect.left);
+                    newX += Math.cos(awayAngle) * 80;
+                    newY += Math.sin(awayAngle) * 80;
+                    
+                    // Re-check boundaries
+                    newX = Math.max(padding, Math.min(window.innerWidth - buttonWidth - padding, newX));
+                    newY = Math.max(padding, Math.min(window.innerHeight - buttonHeight - padding, newY));
+                }
+                
+                noBtnPosition.x = newX;
+                noBtnPosition.y = newY;
+                
+                // Add subtle dodge animation
+                noBtn.classList.add('dodge');
+                setTimeout(() => noBtn.classList.remove('dodge'), 400);
+                
+                updateNoButtonPosition();
+                
+                // Reset movement state after animation
+                setTimeout(() => {
+                    isMoving = false;
+                    noBtn.classList.remove('moving');
+                }, 600);
+            }
+        }
+        
+        // Throttled mouse tracking for smoother performance
+        let lastMoveTime = 0;
+        const moveThrottle = 50; // milliseconds
+        
+        function throttledMove(e) {
+            const now = Date.now();
+            if (now - lastMoveTime >= moveThrottle) {
+                lastMoveTime = now;
+                smoothMoveNoButton(e.clientX, e.clientY);
+            }
+        }
+        
+        // Mouse and touch event listeners
+        document.addEventListener('mousemove', throttledMove);
+        
+        document.addEventListener('touchmove', (e) => {
+            e.preventDefault(); // Prevent scrolling on touch
+            if (e.touches.length > 0) {
+                const now = Date.now();
+                if (now - lastMoveTime >= moveThrottle) {
+                    lastMoveTime = now;
+                    smoothMoveNoButton(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }
+        }, { passive: false });
+        
+        // Yes button celebration
+        function createHeartExplosion(x, y) {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-explosion';
+                heart.innerHTML = '💖';
+                heart.style.left = (x + Math.random() * 200 - 100) + 'px';
+                heart.style.top = (y + Math.random() * 200 - 100) + 'px';
+                heart.style.animationDelay = (Math.random() * 0.5) + 's';
+                celebration.appendChild(heart);
+                
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, 2000);
+            }
+        }
+        
+        function createFireworks(x, y) {
+            const colors = ['#ff416c', '#ff4b2b', '#667eea', '#764ba2', '#f093fb', '#f5576c'];
+            
+            for (let i = 0; i < 30; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = Math.random() * 100 + 50;
+                
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                
+                const endX = x + Math.cos(angle) * velocity;
+                const endY = y + Math.sin(angle) * velocity;
+                
+                firework.style.setProperty('--endX', endX + 'px');
+                firework.style.setProperty('--endY', endY + 'px');
+                
+                firework.style.animation = `fireworkBurst 1.5s ease-out forwards`;
+                firework.style.transform = `translate(${Math.cos(angle) * velocity}px, ${Math.sin(angle) * velocity}px)`;
+                
+                celebration.appendChild(firework);
+                
+                setTimeout(() => {
+                    if (firework.parentNode) {
+                        firework.parentNode.removeChild(firework);
+                    }
+                }, 1500);
+            }
+        }
+        
+        function createConfetti() {
+            const colors = ['#ff416c', '#ff4b2b', '#667eea', '#764ba2', '#f093fb', '#f5576c', '#ffd89b', '#19547b'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                celebration.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, 3000);
+            }
+        }
+        
+        function showSuccessMessage() {
+            const message = document.createElement('div');
+            message.className = 'success-message';
+            message.innerHTML = '🎉 Good boy! 🎉<br><small>You made the right choice! 💕</small>';
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                if (message.parentNode) {
+                    message.parentNode.removeChild(message);
+                }
+            }, 4000);
+        }
+        
+        // Yes button click event
+        yesBtn.addEventListener('click', (e) => {
+            const rect = yesBtn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            // Disable buttons to prevent spam
+            yesBtn.disabled = true;
+            noBtn.disabled = true;
+            
+            // Create celebrations in sequence
+            setTimeout(() => createHeartExplosion(centerX, centerY), 100);
+            setTimeout(() => createFireworks(centerX, centerY), 500);
+            setTimeout(() => createConfetti(), 800);
+            setTimeout(() => showSuccessMessage(), 1200);
+            
+            // Re-enable buttons after celebration
+            setTimeout(() => {
+                yesBtn.disabled = false;
+                noBtn.disabled = false;
+            }, 5000);
+        });
+        
+        // Initialize everything
+        window.addEventListener('load', () => {
+            initNoButton();
+            createFloatingHearts();
+            createSparkles();
+        });
+        
+        // Handle window resize with debouncing
+        let resizeTimeout = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                initNoButton();
+                isMoving = false; // Reset movement state on resize
+            }, 250);
+        });
+    </script>
+</body>
+</html>
